@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Princess</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/MotionPathPlugin.min.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --purple-deep: #1a0b2e;
+            --purple-light: #4b2e83;
+            --gold: #ffeb3b;
+            --gold-glow: rgba(255, 235, 59, 0.6);
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(to bottom, var(--purple-deep), #240b36, var(--purple-light));
+            font-family: 'VT323', monospace; /* UPGRADED FONT */
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* FLOATING LANTERNS BACKGROUND */
+        #lantern-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .lantern {
+            position: absolute;
+            background: linear-gradient(to top, #ff9800, #ffeb3b);
+            bottom: -50px;
+            border-radius: 4px 4px 10px 10px;
+            opacity: 0.8;
+            box-shadow: 0 0 15px var(--gold-glow);
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(10deg); opacity: 0; }
+        }
+
+        /* START SCREEN */
+        #start-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 100;
+            cursor: pointer;
+        }
+        
+        #start-screen h1 {
+            font-size: 3rem;
+            color: var(--gold);
+            text-shadow: 0 0 10px var(--gold-glow);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); text-shadow: 0 0 10px var(--gold-glow); }
+            50% { transform: scale(1.05); text-shadow: 0 0 20px var(--gold); }
+            100% { transform: scale(1); text-shadow: 0 0 10px var(--gold-glow); }
+        }
+        
+        .btn {
+            padding: 15px 40px;
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            font-size: 1.5rem;
+            margin-top: 20px;
+            font-family: 'VT323', monospace;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 5px;
+            box-shadow: 0 0 15px var(--gold-glow);
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--gold);
+            color: var(--purple-deep);
+            box-shadow: 0 0 30px var(--gold);
+        }
+
+        /* SPIDERMAN */
+        #spidey {
+            position: fixed;
+            width: 90px; 
+            height: 90px;
+            z-index: 50;
+            top: 0; left: 0; 
+            background-image: url('spidey-idle.png'); 
+            background-size: contain;
+            background-repeat: no-repeat;
+            pointer-events: none;
+            filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.5)); /* Adds depth to spidey */
+        }
+
+        /* SECTIONS */
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 20px;
+            box-sizing: border-box;
+            z-index: 10;
+        }
+
+        /* GLASSMORPHISM BOXES */
+        .content-box {
+            background: rgba(255, 255, 255, 0.05); /* Very see-through */
+            backdrop-filter: blur(10px); /* The Blur Effect */
+            -webkit-backdrop-filter: blur(10px);
+            padding: 40px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-left: 5px solid var(--gold);
+            border-radius: 15px;
+            max-width: 500px;
+            font-size: 1.5rem; /* Larger font for VT323 */
+            line-height: 1.4;
+            opacity: 0;
+            transform: translateY(50px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+
+        .content-box h2 {
+            color: var(--gold);
+            margin-top: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 10px;
+        }
+
+        /* PORTRAIT */
+        .portrait-container {
+            position: relative;
+            width: 100%;
+            max-width: 350px;
+            margin: 20px auto 0 auto;
+        }
+
+        .portrait-skeleton {
+            width: 100%;
+            height: 350px; /* Approximate aspect ratio */
+            background: linear-gradient(90deg, rgba(255,255,255,0.1) 25%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.1) 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 10px;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .portrait-img {
+            width: 100%;
+            border-radius: 10px;
+            border: 4px solid var(--gold);
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+            display: block;
+            transform: rotate(-2deg); /* Cute playful tilt */
+            transition: transform 0.3s;
+            opacity: 0;
+        }
+
+        .portrait-img.loaded {
+            opacity: 1;
+        }
+
+        .portrait-img:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        /* PREFERS REDUCED MOTION */
+        @media (prefers-reduced-motion: reduce) {
+            .lantern, #start-screen h1, .portrait-img {
+                animation: none;
+            }
+            .btn {
+                transition: none;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="tangled-song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="lantern-container"></div>
+
+    <div id="start-screen">
+        <h1>For My Mama ❤️</h1>
+        <button class="btn">Start the Journey</button>
+    </div>
+
+    <div id="spidey"></div>
+
+    <div class="section" id="sec1">
+        <div class="content-box">
+            <h2>The Talk Stage (5 Months)</h2>
+            <p>We have spent 5 months in the 'talk stage' and 6 months together—what a ride!</p>
+        </div>
+    </div>
+
+    <div class="section" id="sec2">
+        <div class="content-box" style="margin-left: auto; border-left: none; border-right: 5px solid #ffeb3b;"> 
+            <h2>The Firsts</h2>
+            <p>During this whole journey, we have experienced so many 'firsts': my first date, my heartfelt kiss, my first hickey 😂.</p>
+        </div>
+    </div>
+
+    <div class="section" id="sec3">
+        <div class="content-box">
+            <h2>Thrilling & Scary</h2>
+            <p>To be honest, this has been both thrilling and scary. You probably know why it's scary—because you twin with me in funny ways.</p>
+        </div>
+    </div>
+
+    <div class="section" id="sec4">
+        <div class="content-box" style="margin-left: auto; border-left: none; border-right: 5px solid #ffeb3b;">
+            <h2>The Vision</h2>
+            <p>I want to one day go down on one knee and pull out a blinding ring—that’s the vision I want.</p>
+        </div>
+    </div>
+
+    <div class="section" id="sec5">
+        <div class="content-box">
+            <h2>Happy Anniversary</h2>
+            <p>I love you, Mama. I hope you know that, and I'm grateful for the gift of you.</p>
+
+            <div class="portrait-container">
+                <div class="portrait-skeleton"></div>
+                <img src="portrait.jpg" alt="My Beautiful Girl" class="portrait-img" onload="this.classList.add('loaded'); this.previousElementSibling.style.display='none';">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
+
+        // --- 1. LANTERN GENERATOR (The magic atmosphere) ---
+        const lanternContainer = document.getElementById('lantern-container');
+        
+        function createLanterns() {
+            // Create 20 lanterns
+            for(let i=0; i<20; i++) {
+                let l = document.createElement('div');
+                l.classList.add('lantern');
+                
+                // Randomize size and position
+                let size = Math.random() * 20 + 10; // 10px to 30px
+                l.style.width = size + 'px';
+                l.style.height = (size * 1.5) + 'px';
+                l.style.left = Math.random() * 100 + 'vw';
+                
+                // Randomize animation speed
+                l.style.animationDuration = (Math.random() * 10 + 10) + 's'; // 10-20s float time
+                l.style.animationDelay = (Math.random() * 10) + 's'; 
+                
+                lanternContainer.appendChild(l);
+            }
+        }
+        createLanterns();
+
+
+        // --- 2. AUDIO & START ---
+        const startScreen = document.getElementById('start-screen');
+        const audio = document.getElementById('bg-music');
+
+        startScreen.addEventListener('click', () => {
+            gsap.to(startScreen, { opacity: 0, duration: 1, onComplete: () => startScreen.style.display = 'none' });
+            audio.volume = 0.5;
+            audio.play().catch(e => console.log("Audio play failed: ", e));
+            initAnimations();
+        });
+
+        function initAnimations() {
+            // Content Fade-ins with slight 3D tilt
+            gsap.utils.toArray('.content-box').forEach(box => {
+                gsap.to(box, {
+                    scrollTrigger: {
+                        trigger: box,
+                        start: "top 80%",
+                        toggleActions: "play none none reverse"
+                    },
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: "power2.out"
+                });
+            });
+
+            // SMOOTH SPIDERMAN SWING
+            const w = window.innerWidth;
+            const h = document.body.scrollHeight;
+
+            gsap.to("#spidey", {
+                scrollTrigger: {
+                    trigger: "body",
+                    start: "top top",
+                    end: "bottom bottom",
+                    scrub: 1.5,
+                },
+                motionPath: {
+                    path: [
+                        { x: w * 0.1, y: 0 },          
+                        { x: w * 0.8, y: h * 0.2 },    
+                        { x: w * 0.1, y: h * 0.45 },   
+                        { x: w * 0.8, y: h * 0.7 },    
+                        { x: w * 0.5, y: h * 0.95 }    
+                    ],
+                    curviness: 1.5, 
+                    autoRotate: true,
+                    alignOrigin: [0.5, 0.5]
+                },
+                ease: "power1.inOut"
+            });
+            
+            // Final Upside Down Rotate
+            gsap.to("#spidey", {
+                rotation: 180, 
+                scrollTrigger: {
+                    trigger: "#sec5",
+                    start: "center bottom",
+                    scrub: 1
+                }
+            });
+        }
+    </script>
+</body>
+</html>
